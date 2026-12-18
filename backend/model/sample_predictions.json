@@ -1,0 +1,98 @@
+[
+    {
+        "input": {
+            "amount": 5000,
+            "starting_balance": 85000,
+            "sender_history": {
+                "incoming_count": 0,
+                "outgoing_count": 0,
+                "total_received": 0.0,
+                "total_sent": 0.0
+            },
+            "receiver_history": {
+                "incoming_count": 15,
+                "outgoing_count": 4,
+                "total_received": 550000.0,
+                "total_sent": 120000.0
+            }
+        },
+        "output": {
+            "model": "Logistic Regression",
+            "model_version": "1.1.0-candidate",
+            "risk_score": 1.5940197093329822e-19,
+            "decision_margin": -17.472808597020524,
+            "decision_threshold": 14.374191559946544,
+            "threshold_type": "raw_logistic_margin",
+            "calibration_enabled": true,
+            "flagged_for_review": false,
+            "recommended_action": "No model alert",
+            "full_balance": false,
+            "sender_known": false,
+            "receiver_known": true
+        }
+    },
+    {
+        "input": {
+            "amount": 500000,
+            "starting_balance": 500000,
+            "sender_history": {
+                "incoming_count": 0,
+                "outgoing_count": 0,
+                "total_received": 0.0,
+                "total_sent": 0.0
+            },
+            "receiver_history": {
+                "incoming_count": 15,
+                "outgoing_count": 4,
+                "total_received": 550000.0,
+                "total_sent": 120000.0
+            }
+        },
+        "output": {
+            "model": "Logistic Regression",
+            "model_version": "1.1.0-candidate",
+            "risk_score": 1.0,
+            "decision_margin": 26.17943752620382,
+            "decision_threshold": 14.374191559946544,
+            "threshold_type": "raw_logistic_margin",
+            "calibration_enabled": true,
+            "flagged_for_review": true,
+            "recommended_action": "Manual review",
+            "full_balance": true,
+            "sender_known": false,
+            "receiver_known": true
+        }
+    },
+    {
+        "input": {
+            "amount": 0,
+            "starting_balance": 0,
+            "sender_history": {
+                "incoming_count": 0,
+                "outgoing_count": 0,
+                "total_received": 0.0,
+                "total_sent": 0.0
+            },
+            "receiver_history": {
+                "incoming_count": 0,
+                "outgoing_count": 0,
+                "total_received": 0.0,
+                "total_sent": 0.0
+            }
+        },
+        "output": {
+            "model": "Logistic Regression",
+            "model_version": "1.1.0-candidate",
+            "risk_score": 0.931661206711517,
+            "decision_margin": 1.4451221066087,
+            "decision_threshold": 14.374191559946544,
+            "threshold_type": "raw_logistic_margin",
+            "calibration_enabled": true,
+            "flagged_for_review": false,
+            "recommended_action": "No model alert",
+            "full_balance": false,
+            "sender_known": false,
+            "receiver_known": false
+        }
+    }
+]

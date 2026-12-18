@@ -1,0 +1,89 @@
+{
+    "project_name": "FraudGraph AI",
+    "model_version": "1.1.0-candidate",
+    "primary_model": "Logistic Regression",
+    "primary_threshold": 1.0,
+    "selected_thresholds": {
+        "Logistic Regression": 1.0,
+        "XGBoost": 0.9999993851501897
+    },
+    "score_configuration": {
+        "Logistic Regression": {
+            "use_calibration": true
+        },
+        "XGBoost": {
+            "use_calibration": true
+        }
+    },
+    "feature_names": [
+        "amount",
+        "oldbalanceOrg",
+        "balance_ratio",
+        "full_balance",
+        "zero_balance",
+        "sender_known",
+        "receiver_known",
+        "sender_in_degree",
+        "sender_out_degree",
+        "sender_total_received",
+        "sender_total_sent",
+        "sender_total_degree",
+        "sender_net_flow",
+        "receiver_in_degree",
+        "receiver_out_degree",
+        "receiver_total_received",
+        "receiver_total_sent",
+        "receiver_total_degree",
+        "receiver_net_flow"
+    ],
+    "number_of_features": 19,
+    "transaction_type": "CASH_OUT",
+    "training_days": [
+        2,
+        14
+    ],
+    "calibration_days": [
+        15,
+        18
+    ],
+    "threshold_selection_days": [
+        19,
+        21
+    ],
+    "evaluation_days": [
+        22,
+        31
+    ],
+    "daily_review_budget": 100,
+    "random_seed": 42,
+    "positive_class_weight": 849.439497716895,
+    "preprocessing": {
+        "amount": "log1p",
+        "starting_balance": "log1p",
+        "balance_ratio": "log1p",
+        "account_features": "signed_log1p",
+        "full_balance": "positive balance and equal rounded cents",
+        "zero_balance": "starting balance equals zero",
+        "history": "completed previous days only",
+        "zero_balance_ratio": 0.0
+    },
+    "versions": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "xgboost": "3.4.1"
+    },
+    "limitations": [
+        "Trained on simulated PaySim transactions.",
+        "Supports CASH_OUT transactions only.",
+        "Later evaluation days were previously explored.",
+        "Historical statistics must exclude current-day transactions.",
+        "Model scores require monitoring for calibration drift.",
+        "Model outputs are intended for investigation prioritization."
+    ],
+    "decision_type": "raw_logistic_margin",
+    "raw_margin_threshold": 14.374191559946544,
+    "inference_entry_point": "backend.main:app",
+    "status": "Portfolio prototype candidate"
+}
